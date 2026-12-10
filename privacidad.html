@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — FORJA</title>
+<style>
+  :root { --bg:#0A0E0C; --surface:#121714; --line:#232C27; --text:#F2F5F1; --muted:#9DB3A4; --volt:#B8F135; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:32px; margin:0 0 8px; }
+  h2 { font-size:20px; margin:32px 0 8px; color:var(--volt); }
+  p, li { color:var(--text); }
+  .muted { color:var(--muted); }
+  a { color:var(--volt); }
+  ul { padding-left:22px; }
+  footer { margin-top:40px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Política de privacidad — FORJA</h1>
+  <p class="muted">Responsable: FORJA · Contacto para temas de privacidad: <a href="mailto:deadpoolxdn1@gmail.com">deadpoolxdn1@gmail.com</a><br>
+  Última actualización: 9 de diciembre de 2026</p>
+
+  <h2>En resumen</h2>
+  <p>FORJA funciona sin conexión una vez que entras. Tus datos de entrenamiento viven en tu teléfono. Crear la cuenta con correo necesita conexión esa única vez, porque el código de acceso llega a tu correo; como alternativa, la pantalla de bienvenida ofrece entrar en modo local sin cuenta («Usar FORJA sin nube en este teléfono»). La única copia que puede salir de tu teléfono es el respaldo en la nube, y solo si tú activas esa función.</p>
+
+  <h2>1. Qué datos guarda la app y dónde</h2>
+  <p>Todo lo siguiente se guarda <strong>localmente, en tu dispositivo</strong>, en el almacenamiento propio de la app:</p>
+  <ul>
+    <li><strong>Tu perfil:</strong> nombre, peso, altura, edad y sexo (estos dos últimos son opcionales y sirven para calcular tus calorías con la ecuación de Mifflin-St Jeor), tu meta (hipertrofia, fuerza, perder grasa o estar en forma) y tus días de entreno por semana.</li>
+    <li><strong>Tu equipo:</strong> las máquinas y el equipo que marcas como disponibles en tu gimnasio y en tu casa.</li>
+    <li><strong>Tu entrenamiento:</strong> tus rutinas y programas, las series que registras (ejercicio, peso, repeticiones, esfuerzo/RIR), tus sesiones, tus récords y tus ejercicios favoritos.</li>
+    <li><strong>Tu estado diario:</strong> tus respuestas de descanso (esfuerzo, conexión mente-músculo, confort articular, dolor), tu readiness del día (cómo dormiste, cuánto tiempo tienes hoy y si tienes dolor) y la semana actual de tu mesociclo.</li>
+    <li><strong>Tus lesiones y limitaciones:</strong> la zona, la intensidad y los movimientos que tú mismo registras como molestos, con su fecha de revisión. Es información que tú escribes para ti; la app no la diagnostica ni la interpreta como un dato médico.</li>
+    <li><strong>Tu cuerpo:</strong> las mediciones que registras (peso, brazo, cintura, pecho, pierna) y sus fechas.</li>
+    <li><strong>Tu nutrición:</strong> los registros diarios de proteína, calorías y agua que anotas, y el ajuste de calorías que aceptes.</li>
+    <li><strong>Tu inventario de discos</strong> y tus preferencias (por ejemplo, si ves los pesos en kilogramos o en libras).</li>
+    <li><strong>Ajustes menores de uso:</strong> tu tema elegido, el peso de tu barra, los ejercicios que congelaste y, si dejas un entreno a medias, su borrador para poder retomarlo (ese borrador vive solo en tu teléfono y nunca viaja en un respaldo).</li>
+    <li><strong>Si activas la nube:</strong> tu correo, tu identificador de usuario del servicio de nube y los códigos de sesión (tokens) necesarios para mantener tu sesión abierta. Los tokens se guardan <strong>solo en tu teléfono</strong> y <strong>nunca</strong> forman parte de un respaldo exportable.</li>
+  </ul>
+  <p>Sin cuenta y sin nube, la app no necesita ninguno de estos últimos datos: tu cuenta local vive en tu teléfono, sin contraseña.</p>
+
+  <h2>2. La nube opcional (Supabase)</h2>
+  <p>El respaldo en la nube es <strong>opcional y nunca obligatorio</strong>. Puedes apagarlo en Perfil, y con la nube apagada la app no construye el cliente ni hace una sola llamada de red relacionada.</p>
+  <p>Si lo activas:</p>
+  <ul>
+    <li><strong>Acceso:</strong> entras con tu correo y un <strong>código numérico de un solo uso (OTP)</strong> que el servicio (Supabase Auth) envía a ese correo, o con tu cuenta de Google. No hay contraseña de FORJA.</li>
+    <li><strong>Qué sube:</strong> una copia de tu respaldo — el mismo contenido que obtienes al tocar «Exportar respaldo»: tu perfil, tu equipo, tus rutinas, tus series y sesiones, tus récords, tus mediciones, tu nutrición, tus lesiones registradas y tus preferencias. Sube cuando tocas «Subir mi respaldo a la nube» y, con la sesión activa, también automáticamente al terminar cada entreno. Esa copia incluye también tu correo y tu identificador de cuenta, porque forman parte de los ajustes del respaldo.</li>
+    <li><strong>Qué NO sube:</strong> tus tokens de sesión nunca viajan dentro del respaldo.</li>
+    <li><strong>Dónde y con qué protección:</strong> la copia se guarda en una tabla del proyecto de FORJA en Supabase, alojado en la región de São Paulo (Brasil), con <strong>una sola fila por usuario</strong>, protegida por reglas de seguridad a nivel de fila (RLS): cada usuario solo puede acceder a su propia fila, usando su propia sesión. La app nunca usa claves de administrador. El encargado de tratamiento de esa infraestructura es Supabase.</li>
+    <li><strong>Conservación:</strong> tu copia se conserva mientras exista: cada subida reemplaza la anterior (siempre hay como máximo una) y permanece hasta que la borres desde la app (ver punto 5) o hasta que se elimine el proyecto.</li>
+    <li><strong>Restaurar:</strong> bajar la copia a un teléfono sigue siendo manual y la app te muestra la fecha de la copia y te pide confirmación antes de reemplazar tus datos locales.</li>
+  </ul>
+
+  <h2>3. Qué NO recoge FORJA</h2>
+  <ul>
+    <li><strong>Sin analíticas ni estadísticas de uso de terceros.</strong> La app no incluye ningún SDK de analítica, medición de audiencia ni publicidad.</li>
+    <li><strong>Sin venta ni cesión de datos.</strong> Tus datos no se venden ni se comparten con terceros con fines comerciales o publicitarios.</li>
+    <li><strong>Sin registros (logs) con tus datos:</strong> la app no escribe tu información en registros del sistema.</li>
+    <li><strong>Lo que compartes lo eliges tú:</strong> el resumen de sesión, el recap anual, el código de una rutina y la lista de compras que la app prepara para compartir no incluyen tu correo, tus tokens ni tu identificador de cuenta. Si decides compartirlos fuera de la app, esa acción y su destino dependen de ti y del servicio que uses.</li>
+  </ul>
+
+  <h2>4. Permisos y conexiones de red</h2>
+  <p>Fuera de la nube opcional, la app no necesita conexión para funcionar. Las únicas comunicaciones de red son las del servicio de nube cuando está activo (envío del código a tu correo, inicio y renovación de sesión, subida y bajada de tu respaldo) y, si lo usas, el inicio de sesión con Google.</p>
+
+  <h2>5. Cómo puedes borrar tus datos</h2>
+  <ul>
+    <li><strong>Datos locales:</strong> puedes borrar los datos guardados por la app desde los ajustes de tu sistema operativo (borrar los datos de la app) o desinstalándola. Ten en cuenta que eso elimina tu historial local de forma definitiva: exporta antes tu respaldo si quieres conservarlo.</li>
+    <li><strong>Sesión de nube:</strong> en Perfil puedes cerrar la sesión y apagar la nube; al apagarla, la app deja de hacer cualquier llamada.</li>
+    <li><strong>Copia en la nube:</strong> con la sesión activa, en Perfil › Nube la app ofrece «Borrar mi copia de la nube», que elimina tu fila del servidor (la tabla solo permite borrar la fila propia de cada usuario). Borrar la copia no toca los datos de tu teléfono. Ten en cuenta que, con la sesión activa, al terminar tu próximo entreno la app sube una copia nueva automáticamente: si no quieres que vuelva a haber copia, apaga la nube o cierra sesión después de borrarla.</li>
+  </ul>
+
+  <h2>6. Menores, salud y alcance</h2>
+  <p>FORJA ofrece metas de entrenamiento y nutrición de referencia para personas sanas que entrenan fuerza. No es un servicio médico, no diagnostica ni trata nada, y el registro de lesiones es una nota que tú escribes para ti. Ante dolor o una lesión real, consulta a un profesional de la salud.</p>
+
+  <h2>7. Cambios en esta política</h2>
+  <p>Si esta política cambia, la versión nueva se publicará en esta misma página con su fecha de actualización. Los cambios importantes se anunciarán además en las notas de versión de la app.</p>
+
+  <footer>
+    <p><a href="index.html">FORJA</a> · Contacto: <a href="mailto:deadpoolxdn1@gmail.com">deadpoolxdn1@gmail.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
